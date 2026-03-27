@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House Price Prediction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 50px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 5px;
+      color: #444;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    button {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eaf7ea;
+      border: 1px solid #b7e1b7;
+      border-radius: 8px;
+      color: #1f6b1f;
+      font-size: 18px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .note {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #666;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>House Price Prediction</h1>
+
+    <form action="/predict" method="post">
+      <label for="area">Area (sq ft)</label>
+      <input type="number" step="any" name="area" required>
+
+      <label for="bedrooms">Bedrooms</label>
+      <input type="number" name="bedrooms" required>
+
+      <label for="bathrooms">Bathrooms</label>
+      <input type="number" name="bathrooms" required>
+
+      <label for="stories">Stories</label>
+      <input type="number" name="stories" required>
+
+      <label for="parking">Parking</label>
+      <input type="number" name="parking" required>
+
+      <button type="submit">Predict Price</button>
+    </form>
+
+    {% if prediction %}
+      <div class="result">
+        Predicted House Price: {{ prediction }}
+      </div>
+    {% endif %}
+
+    <div class="note">
+      Enter house details and click Predict Price
+    </div>
+  </div>
+</body>
+</html>
